@@ -12,6 +12,7 @@
 <link href="https://tenistrenernovisad.rs/" rel="canonical"/>
 <link href="https://tenistrenernovisad.rs/" hreflang="sr" rel="alternate"/>
 <link href="https://tenistrenernovisad.rs/ru/" hreflang="ru" rel="alternate"/>
+<link href="https://tenistrenernovisad.rs/en/" hreflang="en" rel="alternate"/>
 <link href="https://tenistrenernovisad.rs/" hreflang="x-default" rel="alternate"/>
 <link as="image" fetchpriority="high" href="images/tenis.jpg" rel="preload"/>
 
@@ -539,7 +540,7 @@
 <li><a data-i18n="k6" href="#faq">Pitanja</a></li>
 <li><a data-i18n="n1" href="#contact">Kontakt</a></li>
 <li><a data-i18n="n2" href="#locations">Lokacije</a></li>
-<li class="lang"><a aria-current="true" data-lang="sr" href="?lang=sr" lang="sr">SR</a><a data-lang="en" href="?lang=en" lang="en">EN</a><a data-nav="1" data-lang="ru" href="/ru/" hreflang="ru" lang="ru">RU</a></li>
+<li class="lang"><a aria-current="true" data-lang="sr" href="?lang=sr" lang="sr">SR</a><a data-nav="1" data-lang="en" href="/en/" hreflang="en" lang="en">EN</a><a data-nav="1" data-lang="ru" href="/ru/" hreflang="ru" lang="ru">RU</a></li>
 </ul>
 </div>
 </header>
@@ -1014,7 +1015,7 @@
     var q = (location.search.match(/[?&]lang=(sr|en|ru)/) || [])[1];
     var start = q || stored();
     if (q) save(q);
-    if (start === 'ru') { location.replace('/ru/'); }
+    if (start === 'ru' || start === 'en') { location.replace('/' + start + '/'); }
     else if (LANGS.indexOf(start) > -1 && start !== 'sr') apply(start);
     document.querySelectorAll('.lang a').forEach(function (a) {
       a.addEventListener('click', function (e) {
